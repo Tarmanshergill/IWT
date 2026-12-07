@@ -1,3 +1,6 @@
+Aim: Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools
+Program: 
+
 What is a Client?
 
 -A client is a computer, laptop, workstation, or mobile device that users use to access applications and services. It sends requests to a server and relies on the server for resources such as files, databases, printers, and applications.
