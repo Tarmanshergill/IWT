@@ -1,0 +1,1 @@
+Aim: To perform maintenance of a deployed website by updating content, checking and fixing broken links, validating HTML and CSS, and verifying accessibility and responsiveness across screen sizes.
