@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IWT Lab — GitHub Pages Static Site Deployment</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Top Navigation Bar ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #38bdf8;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* ===== Hero Banner ===== */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 56px 24px;
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #e0f2fe;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #facc15;
+      color: #0f172a;
+      padding: 10px 20px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 20px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .status-panel {
+      background-color: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .status-panel h2 {
+      font-size: 1.05rem;
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+
+    .status-panel ul {
+      list-style: none;
+      font-size: 0.94rem;
+    }
+
+    .status-panel li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-panel li:last-child {
+      border-bottom: none;
+    }
+
+    /* ===== Main Content ===== */
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: #475569;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    /* 3-Column Feature Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    /* 2-Column Workflow & Structure Split */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+    }
+
+    .steps-list {
+      padding-left: 20px;
+      color: #334155;
+    }
+
+    .steps-list li {
+      margin-bottom: 10px;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 20px 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ===== Responsive Adjustments ===== */
+    @media (max-width: 820px) {
+      .hero-inner,
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">IWT Deployment Lab</div>
+      <nav aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Deploy a Tested &amp; Optimized Static Website on GitHub Pages</h1>
+        <p>
+          A complete static site layout demonstrating clean repository organization, file upload steps, GitHub Pages configuration, and live URL verification.
+        </p>
+        <div class="hero-actions">
+          <a href="#workflow" class="btn-primary">View Deployment Steps</a>
+          <a href="#checklist" class="btn-secondary">Lab Checklist</a>
+        </div>
+      </div>
+
+      <aside class="status-panel" aria-label="Deployment Summary">
+        <h2>Deployment Snapshot</h2>
+        <ul>
+          <li><span>Entry File</span><strong>index.html</strong></li>
+          <li><span>Branch &amp; Folder</span><strong>main / (root)</strong></li>
+          <li><span>Hosting Service</span><strong>GitHub Pages</strong></li>
+          <li><span>Protocol</span><strong>HTTPS Enabled</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <section id="overview">
+      <h2 class="section-title">Pre-Deployment Testing &amp; Optimization</h2>
+      <p class="section-sub">
+        Key checks completed before pushing static files to the repository.
+      </p>
+      <div class="cards-3">
+        <article class="card">
+          <span class="tag">01 • Responsive</span>
+          <h3>Viewport &amp; Grid Scaling</h3>
+          <p>
+            Verified across mobile, tablet, and desktop widths using a responsive meta viewport tag and CSS Grid layouts that stack cleanly on smaller screens.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">02 • Performance</span>
+          <h3>Lightweight Assets &amp; Paths</h3>
+          <p>
+            Kept CSS streamlined in a single place, avoided heavy external dependencies, and used relative paths so assets load reliably after publishing.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">03 • Standards</span>
+          <h3>Clean HTML5 &amp; Semantics</h3>
+          <p>
+            Structured the document with semantic landmarks (<code>header</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>) and valid attributes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2 class="section-title">Repository Setup, Upload &amp; Configuration</h2>
+      <p class="section-sub">
+        Follow these steps to create the repository, upload website files, and activate GitHub Pages.
+      </p>
+      <div class="split-2">
+        <div class="card">
+          <h3>Step-by-Step Procedure</h3>
+          <ol class="steps-list">
+            <li>Create a new <strong>Public</strong> repository on GitHub and initialize it with a <code>README.md</code>.</li>
+            <li>Place <code>index.html</code> and any supporting folders (<code>css/</code>, <code>assets/</code>) in your local project directory.</li>
+            <li>Upload files via <strong>Add file &rarr; Upload files</strong> on GitHub or push them using Git commands.</li>
+            <li>Go to <strong>Settings &rarr; Pages</strong>, choose branch <strong>main</strong> and folder <strong>/ (root)</strong>, then click <strong>Save</strong>.</li>
+            <li>Wait for deployment to finish and open <code>https://&lt;username&gt;.github.io/&lt;repo-name&gt;/</code>.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>Project Folder &amp; Git Push Commands</h3>
+          <pre>iwt-static-site/
+├── index.html
+├── css/
+│   └── style.css
+└── assets/
+    └── banner.png
+
+git init
+git branch -M main
+git add .
+git commit -m "Deploy static website"
+git remote add origin https://github.com/&lt;user&gt;/&lt;repo&gt;.git
+git push -u origin main</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <h2 class="section-title">Verification Checklist</h2>
+      <p class="section-sub">
+        Quick reference table for your IWT practical record and viva.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Action Performed</th>
+              <th>Expected Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Repository</td>
+              <td>Created public repo with <code>main</code> branch</td>
+              <td>Repository ready to host public GitHub Pages site</td>
+            </tr>
+            <tr>
+              <td>File Upload</td>
+              <td>Uploaded root <code>index.html</code> and relative assets</td>
+              <td>All files visible in repository root without broken paths</td>
+            </tr>
+            <tr>
+              <td>Pages Config</td>
+              <td>Set source to <code>main</code> branch and <code>/ (root)</code></td>
+              <td>GitHub builds and publishes the static site</td>
+            </tr>
+            <tr>
+              <td>Live Check</td>
+              <td>Opened live <code>.github.io</code> URL in browser</td>
+              <td>Page renders with full layout, styles, and working links</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Internet &amp; Web Technologies (IWT) Practical Assignment</span>
+      <span>Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>
