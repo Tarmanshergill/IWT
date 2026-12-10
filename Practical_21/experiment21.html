@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Essential for responsive scaling across mobile/tablet browsers -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechFest 2026 — Optimized College Event Page</title>
+
+  <!-- Consolidated & clean CSS (eliminates multiple render-blocking CSS requests) -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      /* System font stack: zero extra font download time */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    /* Sticky header with Safari vendor prefix (-webkit-backdrop-filter) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.92);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 14px 20px;
+    }
+
+    .nav-wrap {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* Hero section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      color: #ffffff;
+      text-align: center;
+      padding: 56px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      color: #e0f2fe;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      border-left: 4px solid #0284c7;
+      padding-left: 10px;
+    }
+
+    /* Responsive Grid: stacks automatically on mobile */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    /* Responsive images with aspect ratio to prevent layout shift (CLS) */
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 14px 16px;
+    }
+
+    .card-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #1e3a8a;
+    }
+
+    /* Optimized Responsive Media Container */
+    .media-box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    .media-box video {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      background: #0f172a;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 18px;
+      font-size: 0.9rem;
+    }
+
+    /* Media query for small mobile screens */
+    @media (max-width: 520px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">TechFest 2026</div>
+      <nav aria-label="Event Navigation">
+        <a href="#events">Highlights</a>
+        <a href="#promo">Event Promo</a>
+        <a href="#info">Venue</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Annual College TechFest 2026</h1>
+    <p>Join hackathons, robotics showcases, and web development workshops across campus.</p>
+    <a href="#events" class="btn">Explore Events</a>
+  </section>
+
+  <main>
+    <!-- Optimized Images: explicit width/height, loading="lazy", decoding="async", <picture> fallback -->
+    <section id="events">
+      <h2>Event Highlights (Optimized Images)</h2>
+      <div class="gallery-grid">
+        <article class="card">
+          <picture>
+            <!-- Modern WebP source would go here in production: <source srcset="hackathon.webp" type="image/webp"> -->
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><rect width='640' height='400' fill='%231e3a8a'/><text x='50%' y='50%' fill='white' font-family='Arial' font-size='32' text-anchor='middle' dominant-baseline='middle'>24-Hour Hackathon</text></svg>"
+              alt="Students participating in the 24-Hour Hackathon"
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="card-body">
+            <h3>24-Hour Hackathon</h3>
+            <p>Build real-world software prototypes with your team.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <picture>
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><rect width='640' height='400' fill='%23047857'/><text x='50%' y='50%' fill='white' font-family='Arial' font-size='32' text-anchor='middle' dominant-baseline='middle'>Robotics Arena</text></svg>"
+              alt="Autonomous bots in the Robotics Arena"
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="card-body">
+            <h3>Robotics Arena</h3>
+            <p>Line-follower and obstacle-avoidance bot competitions.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <picture>
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><rect width='640' height='400' fill='%237c2d12'/><text x='50%' y='50%' fill='white' font-family='Arial' font-size='32' text-anchor='middle' dominant-baseline='middle'>UI/UX Design Jam</text></svg>"
+              alt="UI/UX Design Jam session"
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="card-body">
+            <h3>UI/UX Design Jam</h3>
+            <p>Rapid wireframing and responsive interface design challenge.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Optimized Media: preload="none" prevents downloading video until user clicks play; multiple formats for compatibility -->
+    <section id="promo">
+      <h2>Event Promo Video (Optimized Media)</h2>
+      <div class="media-box">
+        <video
+          controls
+          preload="none"
+          poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 405'><rect width='720' height='405' fill='%230f172a'/><text x='50%' y='50%' fill='%2338bdf8' font-family='Arial' font-size='28' text-anchor='middle' dominant-baseline='middle'>Click Play to Load TechFest Promo</text></svg>"
+        >
+          <source src="promo.webm" type="video/webm" />
+          <source src="promo.mp4" type="video/mp4" />
+          Your browser does not support the HTML5 video tag.
+        </video>
+      </div>
+    </section>
+
+    <section id="info">
+      <h2>Venue &amp; Schedule</h2>
+      <p>Main Auditorium &amp; CSE Block — December 18–19, 2026 | 9:00 AM onwards.</p>
+    </section>
+  </main>
+
+  <footer>
+    Internet &amp; Web Technologies (IWT) Practical Assignment — Optimization &amp; Compatibility
+  </footer>
+</body>
+</html>
